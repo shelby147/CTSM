@@ -75,6 +75,7 @@ module CLMFatesInterfaceMod
    use clm_varctl        , only : use_fates_luh
    use clm_varctl        , only : use_fates_lupft
    use clm_varctl        , only : use_fates_potentialveg
+   use clm_varctl        , only : use_fates_mimics
    use clm_varctl        , only : flandusepftdat
    use clm_varctl        , only : fates_seeddisp_cadence
    use clm_varctl        , only : fates_inventory_ctrl_filename
@@ -323,6 +324,7 @@ module CLMFatesInterfaceMod
      integer             :: pass_masterproc
      integer             :: pass_use_luh2
      integer             :: pass_parteh_mode
+     integer             :: pass_use_mycorrhiza
      logical             :: verbose_output
      
      call t_startf('fates_globals1')
@@ -357,6 +359,13 @@ module CLMFatesInterfaceMod
            pass_use_sp = 0
         end if
         call set_fates_ctrlparms('use_sp',ival=pass_use_sp)
+
+        if(use_fates_mimics) then
+           pass_use_mycorrhiza = 1
+        else
+           pass_use_mycorrhiza = 0
+        end if
+        call set_fates_ctrlparms('use_mycorrhiza',ival=pass_use_mycorrhiza)
 
         if(masterproc)then
            pass_masterproc = 1

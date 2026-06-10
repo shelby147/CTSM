@@ -361,7 +361,7 @@ module clm_varctl
   logical, public            :: use_fates_fixed_biogeog = .false.       ! true => use fixed biogeography mode
   logical, public            :: use_fates_nocomp = .false.              ! true => use no comopetition mode
   logical, public            :: use_fates_daylength_factor = .false.    ! true => enable fates to use host land model daylength factor
-
+  logical, public            :: use_fates_mimics = .false.              ! true => turn on mimicsplus (decomposition and mycorrhizal symbionts)
 
   ! FATES history dimension level
   ! fates can produce history at either the daily timescale (dynamics)
